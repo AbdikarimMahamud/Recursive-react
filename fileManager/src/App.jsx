@@ -4,7 +4,7 @@ import './App.css'
 
 function App() {
  
-
+const [isOpen,setOpen]=React.useState(false)
 const fileSystem = {
   name: "root",
   type: "folder",
@@ -46,6 +46,35 @@ const fileSystem = {
   ],
 };
 
+function FileExplorer({item}){
+  
+     if(item.type==='folder'){
+      return(
+       <div className="">
+     <div className="MainMenu"><FaFolder/> {item.name}
+     <div className="children">
+{ item.children.map((child,index)=>(
+        <FileExplorer key={index} item={child}/> 
+     ))}
+     </div>
+    
+    </div>
+    </div>
+    
+      )
+     
+    }
+
+    if(item.type==="file"){
+      return(
+        <div className="">
+          <FaFileAlt/>  {item.name}
+        </div>
+      )
+    }
+    
+  
+}
 
   return (
 
@@ -53,6 +82,10 @@ const fileSystem = {
    {/* <FaFolder/>
    <FaRegFolder/>
    <FaFileAlt/> */}
+   <h1>File Explorer</h1>
+    {}
+   <FileExplorer item={fileSystem}/>
+
     </>
   )
 }
